@@ -292,7 +292,7 @@ class LevelUp():
             if self.timer > 0:
                 self.timer -= 1
                 self.overlay.set_alpha(150)
-                if self.timer < 20: # Start to fade
+                if self.timer < 20: # Start to fade     
                     self.alpha = max(0, self.alpha - 12)
                     self.overlay.set_alpha(max(0, self.overlay.get_alpha() - 10))
             else:

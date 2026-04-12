@@ -58,7 +58,7 @@ class Snake():
         self.off_y = off_y
         
         for i, segment in enumerate(self.body):
-            color = self.colors[i % len(self.colors)]
+            color = self.colors[i]
 
             snake_rect = pygame.Rect(segment[0] + off_x, segment[1] + off_y, self.cell_size, self.cell_size)
 
