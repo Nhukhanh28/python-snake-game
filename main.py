@@ -94,14 +94,9 @@ current_score = 0
 red_apple_eaten = 0
 is_paused = False
 
-# Level Manager
-level_data = level_manage.get_level_info(current_level)
-obstacles = [tuple(p) for p in level_data.get("obstacles", [])]
-mission_goal = level_data.get("mission_goal", 10)
-
 #------ MAIN LOOP ------
 while running:
-    time_delta = clock.tick(60) / 1000 # Quan trọng: Cần thời gian delta cho UI
+    time_delta = clock.tick(60) / 1000 # Delta time for UI
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -167,9 +162,9 @@ while running:
                     snake.change_direction(directions[event.key])
 
                 if is_paused and event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_r: # R để Resume
+                    if event.key == pygame.K_r: # R (Resume)
                         is_paused = False
-                    if event.key == pygame.K_q: # Q để Save & Quit
+                    if event.key == pygame.K_q: # Q (Save & Quit)
                         save_manage.save_game(current_slot, current_score, current_level)
                         snake = Snake(CELL_SIZE) 
                         current_state = MENU
@@ -241,9 +236,9 @@ while running:
                     # Collision & Progress
                     is_collision = (
                         (head[0] < 0 or head[0] >= SCREEN_WIDTH or 
-                        head[1] < UI_HEIGHT or head[1] >=SCREEN_HEIGHT) or # Đâm tường
-                        head in snake.body[1:] or # Tự cắn thân
-                        tuple(head) in obstacles # Đâm vào vật cản
+                        head[1] < UI_HEIGHT or head[1] >=SCREEN_HEIGHT) or # Hit the wall
+                        head in snake.body[1:] or # Bite itself
+                        tuple(head) in obstacles # Crash into obstacles
                     )
 
                     # Check Die

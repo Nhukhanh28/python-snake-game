@@ -38,7 +38,7 @@ class RainbowText():
     def __init__ (self, text, font, base_pos):
         self.text = text
         self.font = font
-        self.base_pos = base_pos # Tọa độ (x, y) gốc
+        self.base_pos = base_pos # Base (x, y) coordinates
         self.letter = list(text)
         self.outline_color = (255, 255, 255)
         self.outline_width = 10
@@ -48,12 +48,12 @@ class RainbowText():
         x_offset = 0
 
         for i, char in enumerate(self.letter):
-            # Tính toán màu cầu vồng (lệch pha i * 0.1)
+            # Calculate the rainbow colors (phase difference i * 0.1)
             hue = (current_time * 0.001 + i * 0.05) % 1.0
             rgb = colorsys.hsv_to_rgb(hue, 0.8, 1.0)
             color = tuple(int(c * 255) for c in rgb)
 
-            # Tính toán độ nảy (Sine wave)
+            # Calculate the bounce (Sine wave)
             y_bounce = math.sin(current_time * 0.005 + i * 0.5) * 10 
 
             char_x = self.base_pos[0] + x_offset
@@ -61,7 +61,7 @@ class RainbowText():
 
             outline_surf = self.font.render(char, True, self.outline_color)
             
-            # Vẽ đè chữ trắng tại 4 vị trí lệch (trên, dưới, trái, phải)
+            # Draw over the white text at 4 offset positions (top, bottom, left, right).
             offsets = [(-self.outline_width, 0), (self.outline_width, 0), 
                        (0, -self.outline_width), (0, self.outline_width)]
             
@@ -69,13 +69,12 @@ class RainbowText():
                 outline_rect = outline_surf.get_rect(center=(char_x + ox, char_y + oy))
                 screen.blit(outline_surf, outline_rect)
 
-            # vẽ từng chữ cái
             char_surf = self.font.render(char, True, color)
             char_rect = char_surf.get_rect(center = (self.base_pos[0] + x_offset, self.base_pos[1] + y_bounce))
 
             screen.blit(char_surf, char_rect)
 
-            # Tăng x_offset dựa trên độ rộng của chữ cái vừa vẽ
+            # Increase x_offset based on the width of the letter just drawn
             x_offset += char_surf.get_width() + 15
 
 class StarButton():
@@ -183,9 +182,8 @@ class GameUI():
 
         if progress > 0:
             current_bar_width = int(bar_width * min(progress, 1.0))
-            # Vẽ phần nạp đầy
+            # Draw the filling part
             pygame.draw.rect(screen, (0, 0, 238), (bar_x, bar_y, current_bar_width, bar_height), border_radius=7)
-            # Thêm một đường highlight nhỏ phía trên thanh để tạo khối 3D
             pygame.draw.line(screen, (200, 255, 200), (bar_x + 5, bar_y + 3), (bar_x + current_bar_width - 5, bar_y + 3), 2)
 
     def draw_pause_menu(self, screen):
@@ -200,17 +198,14 @@ class GameUI():
             menu_width, menu_height
         )
         
-        # Vẽ nền menu bo góc
+        # Draw pause menu
         pygame.draw.rect(screen, (40, 40, 40), menu_rect, border_radius = 20)
-        # Vẽ viền xanh cho menu trông "tech" hơn
         pygame.draw.rect(screen, (50, 150, 255), menu_rect, width = 3, border_radius = 20)
 
-        # 3. Vẽ Tiêu đề "PAUSED"
         title_surf = self.font.render("GAME PAUSED", True, (255, 255, 255))
         title_rect = title_surf.get_rect(center=(menu_rect.centerx, menu_rect.y + 50))
         screen.blit(title_surf, title_rect)
 
-        # 4. Vẽ hướng dẫn phím bấm
         # Resume
         resume_text = self.small_font.render("Press 'R' to Resume", True, (200, 200, 200))
         resume_rect = resume_text.get_rect(center=(menu_rect.centerx, menu_rect.y + 120))
@@ -297,7 +292,7 @@ class LevelUp():
             if self.timer > 0:
                 self.timer -= 1
                 self.overlay.set_alpha(150)
-                if self.timer < 20: # Bắt đầu mờ dần
+                if self.timer < 20: # Start to fade
                     self.alpha = max(0, self.alpha - 12)
                     self.overlay.set_alpha(max(0, self.overlay.get_alpha() - 10))
             else:
@@ -324,19 +319,19 @@ class ShakeScreen():
         self.offset_y = 0
 
     def start_shake(self, intensity = 8, duration = 15):
-        # intensity = Độ mạnh của cú rung (pixel)
-        # duration = Thời gian rung (số khung hình - frames)
+        # intensity = The strength of the vibration (pixel)
+        # duration = Time of the vibration
         self.intensity = intensity
         self.duration = duration
     
     def shake_update(self):
         if self.duration > 0:
-            # Tạo độ lệch ngẫu nhiên trong khoảng [-intensity, intensity]
+            # Create random deviation in the range [-intensity, intensity]
             self.offset_x = random.randint(-self.intensity, self.intensity)
             self.offset_y = random.randint(-self.intensity, self.intensity)
             self.duration -= 1
         else:
-            # Hết thời gian rung thì đưa màn hình về vị trí cũ
+            # Once the vibration time is over, return the screen to its original position.
             self.offset_x = 0
             self.offset_y = 0
 

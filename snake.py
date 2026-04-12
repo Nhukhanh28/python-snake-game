@@ -45,11 +45,11 @@ class Snake():
         if self.direction == "RIGHT":
             head_x = head_x + self.cell_size
 
-        # Thêm đầu mới vào vị trí đầu tiên của danh sách 
+        # Add a new entry to the first position in the list.
         new_head = [head_x, head_y]
         self.body.insert(0, new_head)
 
-        # Nếu độ dài thực tế lớn hơn biến self.lenght (nghĩa là không ăn mồi), ta xóa đuôi
+        # If the actual length is greater than the self.length variable (meaning it hasn't taken the bait), we remove the tail.
         if len(self.body) > self.length:
             self.body.pop()
 
@@ -69,7 +69,7 @@ class Snake():
                 pygame.draw.rect(screen, color, snake_rect, border_radius = 5)
 
     def draw_eyes(self, screen, segment):
-        # Tùy biến vị trí mắt dựa trên hướng đi để trong tự nhiên hơn
+        # Customize eye position based on direction for a more natural look.
         pygame.draw.circle(screen, (255, 255, 255), (segment[0] + 12, segment[1] + 15), 6)
         pygame.draw.circle(screen, (255, 255, 255), (segment[0] + 28, segment[1] + 15), 6)
 
@@ -77,7 +77,7 @@ class Snake():
         pygame.draw.circle(screen, (0, 0, 0), (segment[0] + 28, segment[1] + 15), 3)
 
     def change_direction(self, new_direction):
-        # Kiểm tra logic để rắn không thể quay đầu 180 độ 
+        # Check the logic so that the snake cannot turn its head 180 degrees.
         if new_direction == "UP" and self.direction != "DOWN":
             self.next_direction = "UP"
 

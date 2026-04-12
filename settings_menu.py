@@ -6,7 +6,7 @@ class SettingsMenu():
     def __init__ (self, screen_width, screen_height, manager):
         self.manager = manager
 
-        self.shake_enabled = True  # Mặc định bật rung
+        self.shake_enabled = True  # Vibration is enabled by default
         self.grid_enabled = False
 
         # Create a container
